@@ -1,7 +1,7 @@
 export const CONFIG = {
   // 홈 화면 팝업 설정 (노출 여부 및 내용)
   popup: {
-    enabled: true, // 팝업 노출 여부 (true: 표시, false: 미표시)
+    enabled: false, // 팝업 노출 여부 (true: 표시, false: 미표시)
     id: "angeltree_202611", // 팝업 고유 ID ('오늘 하루 보지 않기' 스토리지 키로 사용)
     imageSrc: "/images/notice/angeltree_202611.jpg",
     altText: "7th 2026 AngelTree 성탄절 후원 안내 포스터",
