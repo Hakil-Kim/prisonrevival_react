@@ -62,6 +62,42 @@
     <meta property="og:locale:alternate" content="tl_PH" />
   </head>
   <body>
+    <script>
+      (function () {
+        var RELOAD_KEY = 'pr_chunk_reload_at';
+        var tryReloadOnce = function () {
+          try {
+            var now = Date.now();
+            var last = Number(sessionStorage.getItem(RELOAD_KEY) || 0);
+            if (!last || now - last > 10000) {
+              sessionStorage.setItem(RELOAD_KEY, String(now));
+              window.location.reload();
+            }
+          } catch (e) {
+            window.location.reload();
+          }
+        };
+
+        window.addEventListener('error', function (event) {
+          var target = event && event.target;
+          if (!target) return;
+          var url = target.src || target.href || '';
+          if (
+            (target.tagName === 'SCRIPT' || target.tagName === 'LINK') &&
+            url.indexOf('/assets/') !== -1
+          ) {
+            tryReloadOnce();
+          }
+        }, true);
+
+        window.addEventListener('vite:preloadError', function (event) {
+          if (event && typeof event.preventDefault === 'function') {
+            event.preventDefault();
+          }
+          tryReloadOnce();
+        });
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
     <!-- Cloudflare Web Analytics -->

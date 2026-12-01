@@ -1,4 +1,9 @@
-# Prevent caching of index.html to ensure users always get the latest build hashes without forcing manual cache clear
+# Prevent caching of HTML entry points so users always get the latest build hashes
+/
+  Cache-Control: no-cache, no-store, must-revalidate
+  Pragma: no-cache
+  Expires: 0
+
 /index.html
   Cache-Control: no-cache, no-store, must-revalidate
   Pragma: no-cache
