@@ -36,7 +36,22 @@ export const NOTICE_DATA = [
 나에게 꼭 맞는 한 권, 사랑하는 믿음의 지체들에게 선물할 몇 권—
 2027년, 하나님과 동행하는 최고의 날을 지금 먼저 준비해 보세요.
 
-👉 주문하기: https://forms.gle/gBvZiYSEC8TeC4fp8`
+👉 주문하기: https://forms.gle/gBvZiYSEC8TeC4fp8`,
+    images: [
+      "/images/notice/planner_20261130.jpg"
+    ],
+    imageLinks: {
+      "/images/notice/planner_20261130.jpg": [
+        {
+          url: "https://forms.gle/gBvZiYSEC8TeC4fp8",
+          label: "2027 최고의 날 플래너 주문하기",
+          top: "91%",
+          left: "15%",
+          width: "70%",
+          height: "4%"
+        }
+      ]
+    }
   },
   {
     id: "m1127mat01",

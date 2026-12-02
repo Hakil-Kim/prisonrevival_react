@@ -3,6 +3,7 @@ import { useParams, Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { NOTICE_DATA } from '../constants/noticeData';
 import ImageModal from '../components/common/ImageModal';
+import ImageLinkOverlays from '../components/common/ImageLinkOverlays';
 import Pagination from '../components/common/Pagination';
 import { Share2, Check } from 'lucide-react';
 
@@ -64,8 +65,8 @@ const Notice = () => {
     }
   };
 
-  const handleImageClick = (src) => {
-    setSelectedImage(src);
+  const handleImageClick = (src, links = null) => {
+    setSelectedImage({ src, links });
   };
 
   const renderContentWithLinks = (text) => {
@@ -248,25 +249,30 @@ const Notice = () => {
                         {renderContentWithLinks(notice.content)}
                         {notice.images && notice.images.length > 0 && (
                           <div style={{ marginTop: '2rem', marginBottom: '1rem', display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'center' }}>
-                            {notice.images.map((imgSrc, imgIdx) => (
-                              <div 
-                                key={imgIdx} 
-                                style={{ 
-                                  cursor: 'zoom-in', 
-                                  maxWidth: '100%', 
-                                  borderRadius: '12px', 
-                                  overflow: 'hidden',
-                                  boxShadow: '0 4px 20px rgba(0, 0, 0, 0.08)' 
-                                }}
-                                onClick={() => handleImageClick(imgSrc)}
-                              >
-                                <img 
-                                  src={imgSrc} 
-                                  alt="공지 첨부 이미지" 
-                                  style={{ width: '100%', height: 'auto', display: 'block' }} 
-                                />
-                              </div>
-                            ))}
+                            {notice.images.map((imgSrc, imgIdx) => {
+                              const imgLinks = notice.imageLinks?.[imgSrc];
+                              return (
+                                <div 
+                                  key={imgIdx} 
+                                  style={{ 
+                                    position: 'relative',
+                                    cursor: 'zoom-in', 
+                                    maxWidth: '100%', 
+                                    borderRadius: '12px', 
+                                    overflow: 'hidden',
+                                    boxShadow: '0 4px 20px rgba(0, 0, 0, 0.08)' 
+                                  }}
+                                  onClick={() => handleImageClick(imgSrc, imgLinks)}
+                                >
+                                  <img 
+                                    src={imgSrc} 
+                                    alt="공지 첨부 이미지" 
+                                    style={{ width: '100%', height: 'auto', display: 'block' }} 
+                                  />
+                                  <ImageLinkOverlays links={imgLinks} />
+                                </div>
+                              );
+                            })}
                           </div>
                         )}
                       </div>
@@ -300,7 +306,11 @@ const Notice = () => {
           <Link to="/" className="secondary-btn">{t('backToHome')}</Link>
         </div>
       </div>
-      <ImageModal src={selectedImage} onClose={() => setSelectedImage(null)} />
+      <ImageModal
+        src={selectedImage?.src}
+        links={selectedImage?.links}
+        onClose={() => setSelectedImage(null)}
+      />
       {toastMessage && (
         <div
           style={{

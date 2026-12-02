@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import VideoModal from '../components/common/VideoModal';
 import AlertModal from '../components/common/AlertModal';
 import ImageModal from '../components/common/ImageModal';
+import ImageLinkOverlays from '../components/common/ImageLinkOverlays';
 import Pagination from '../components/common/Pagination';
 import { CONFIG } from '../constants/config';
 import { MEDITATION_DATES } from '../constants/meditation_data';
@@ -33,8 +34,8 @@ const Home = () => {
     }
   };
 
-  const handleImageClick = (src) => {
-    setSelectedImage(src);
+  const handleImageClick = (src, links = null) => {
+    setSelectedImage({ src, links });
   };
 
   // 홈 화면 팝업 노출 여부 및 오늘 하루 보지 않기 체크
@@ -676,25 +677,30 @@ const Home = () => {
                         {renderContentWithLinks(notice.content)}
                         {notice.images && notice.images.length > 0 && (
                           <div style={{ marginTop: '2rem', marginBottom: '1rem', display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'center' }}>
-                            {notice.images.map((imgSrc, imgIdx) => (
-                              <div 
-                                key={imgIdx} 
-                                style={{ 
-                                  cursor: 'zoom-in', 
-                                  maxWidth: '100%', 
-                                  borderRadius: '12px', 
-                                  overflow: 'hidden',
-                                  boxShadow: '0 4px 20px rgba(0, 0, 0, 0.08)' 
-                                }}
-                                onClick={() => handleImageClick(imgSrc)}
-                              >
-                                <img 
-                                  src={imgSrc} 
-                                  alt="공지 첨부 이미지" 
-                                  style={{ width: '100%', height: 'auto', display: 'block' }} 
-                                />
-                              </div>
-                            ))}
+                            {notice.images.map((imgSrc, imgIdx) => {
+                              const imgLinks = notice.imageLinks?.[imgSrc];
+                              return (
+                                <div 
+                                  key={imgIdx} 
+                                  style={{ 
+                                    position: 'relative',
+                                    cursor: 'zoom-in', 
+                                    maxWidth: '100%', 
+                                    borderRadius: '12px', 
+                                    overflow: 'hidden',
+                                    boxShadow: '0 4px 20px rgba(0, 0, 0, 0.08)' 
+                                  }}
+                                  onClick={() => handleImageClick(imgSrc, imgLinks)}
+                                >
+                                  <img 
+                                    src={imgSrc} 
+                                    alt="공지 첨부 이미지" 
+                                    style={{ width: '100%', height: 'auto', display: 'block' }} 
+                                  />
+                                  <ImageLinkOverlays links={imgLinks} />
+                                </div>
+                              );
+                            })}
                           </div>
                         )}
                       </div>
@@ -739,7 +745,8 @@ const Home = () => {
         onClose={() => setAlertMessage('')} 
       />
       <ImageModal 
-        src={selectedImage} 
+        src={selectedImage?.src} 
+        links={selectedImage?.links}
         onClose={() => setSelectedImage(null)} 
       />
 

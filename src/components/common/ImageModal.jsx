@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
+import ImageLinkOverlays from './ImageLinkOverlays';
 
-const ImageModal = ({ src, onClose }) => {
+const ImageModal = ({ src, links, onClose }) => {
   useEffect(() => {
     if (src) {
       document.body.style.overflow = 'hidden';
@@ -25,11 +26,14 @@ const ImageModal = ({ src, onClose }) => {
     <div className="modal" style={{ display: 'flex' }} onClick={onClose}>
       <div className="modal-content-wrapper" onClick={(e) => e.stopPropagation()}>
         <span className="modal-close" onClick={onClose}>&times;</span>
-        <img 
-          className="modal-content" 
-          src={src} 
-          alt="Full view" 
-        />
+        <div style={{ position: 'relative', display: 'inline-block' }}>
+          <img 
+            className="modal-content" 
+            src={src} 
+            alt="Full view" 
+          />
+          <ImageLinkOverlays links={links} />
+        </div>
       </div>
     </div>
   );
