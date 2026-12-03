@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import ImageLinkOverlays from './ImageLinkOverlays';
 
@@ -30,14 +30,94 @@ const ImageModal = ({
   onClose,
 }) => {
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
+  const [isTallImage, setIsTallImage] = useState(false);
+  const [scrollInfo, setScrollInfo] = useState({
+    scrollable: false,
+    topPercent: 0,
+    heightPercent: 20,
+  });
+  const scrollWrapperRef = useRef(null);
+  const trackRef = useRef(null);
 
   const hasImageList = Array.isArray(images) && images.length > 0;
 
   useEffect(() => {
     setCurrentIndex(initialIndex);
+    setIsTallImage(false);
+    setScrollInfo({ scrollable: false, topPercent: 0, heightPercent: 20 });
   }, [initialIndex, images, src]);
 
   const activeSrc = hasImageList ? images[currentIndex] : src;
+
+  useEffect(() => {
+    setIsTallImage(false);
+    setScrollInfo({ scrollable: false, topPercent: 0, heightPercent: 20 });
+  }, [activeSrc]);
+
+  const updateScrollInfo = useCallback(() => {
+    const el = scrollWrapperRef.current;
+    if (!el) return;
+    const { scrollTop, scrollHeight, clientHeight } = el;
+    const maxScroll = scrollHeight - clientHeight;
+    if (maxScroll <= 2) {
+      setScrollInfo({ scrollable: false, topPercent: 0, heightPercent: 100 });
+      return;
+    }
+    const heightPercent = Math.max(10, (clientHeight / scrollHeight) * 100);
+    const topPercent = (scrollTop / maxScroll) * (100 - heightPercent);
+    setScrollInfo({ scrollable: true, topPercent, heightPercent });
+  }, []);
+
+  useEffect(() => {
+    if (!isTallImage) return;
+    const timer = requestAnimationFrame(updateScrollInfo);
+    window.addEventListener('resize', updateScrollInfo);
+    const handleTrackClick = (e) => {
+    e.stopPropagation();
+    const el = scrollWrapperRef.current;
+    const track = trackRef.current;
+    if (!el || !track || e.target !== track) return;
+    const rect = track.getBoundingClientRect();
+    const ratio = (e.clientY - rect.top) / rect.height;
+    el.scrollTo({
+      top: ratio * (el.scrollHeight - el.clientHeight),
+      behavior: 'smooth',
+    });
+  };
+
+  const handleThumbMouseDown = (e) => {
+    e.stopPropagation();
+    e.preventDefault();
+    const el = scrollWrapperRef.current;
+    const track = trackRef.current;
+    if (!el || !track) return;
+
+    const startY = e.clientY;
+    const startScrollTop = el.scrollTop;
+    const maxScroll = el.scrollHeight - el.clientHeight;
+    const trackHeight = track.getBoundingClientRect().height;
+    const thumbHeight = (scrollInfo.heightPercent / 100) * trackHeight;
+    const usableTrack = Math.max(1, trackHeight - thumbHeight);
+
+    const onMouseMove = (moveEvent) => {
+      const deltaY = moveEvent.clientY - startY;
+      el.scrollTop = startScrollTop + (deltaY / usableTrack) * maxScroll;
+    };
+
+    const onMouseUp = () => {
+      window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('mouseup', onMouseUp);
+    };
+
+    window.addEventListener('mousemove', onMouseMove);
+    window.addEventListener('mouseup', onMouseUp);
+  };
+
+  return () => {
+      cancelAnimationFrame(timer);
+      window.removeEventListener('resize', updateScrollInfo);
+    };
+  }, [isTallImage, updateScrollInfo]);
   const activeLinks = hasImageList
     ? (imageLinksMap?.[activeSrc] || links)
     : links;
@@ -48,9 +128,11 @@ const ImageModal = ({
 
   useEffect(() => {
     if (activeSrc) {
+      document.documentElement.style.overflow = 'hidden';
       document.body.style.overflow = 'hidden';
     } else {
-      document.body.style.overflow = 'auto';
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
     }
 
     const handleKeyDown = (e) => {
@@ -68,8 +150,50 @@ const ImageModal = ({
 
     window.addEventListener('keydown', handleKeyDown);
 
-    return () => {
-      document.body.style.overflow = 'auto';
+    const handleTrackClick = (e) => {
+    e.stopPropagation();
+    const el = scrollWrapperRef.current;
+    const track = trackRef.current;
+    if (!el || !track || e.target !== track) return;
+    const rect = track.getBoundingClientRect();
+    const ratio = (e.clientY - rect.top) / rect.height;
+    el.scrollTo({
+      top: ratio * (el.scrollHeight - el.clientHeight),
+      behavior: 'smooth',
+    });
+  };
+
+  const handleThumbMouseDown = (e) => {
+    e.stopPropagation();
+    e.preventDefault();
+    const el = scrollWrapperRef.current;
+    const track = trackRef.current;
+    if (!el || !track) return;
+
+    const startY = e.clientY;
+    const startScrollTop = el.scrollTop;
+    const maxScroll = el.scrollHeight - el.clientHeight;
+    const trackHeight = track.getBoundingClientRect().height;
+    const thumbHeight = (scrollInfo.heightPercent / 100) * trackHeight;
+    const usableTrack = Math.max(1, trackHeight - thumbHeight);
+
+    const onMouseMove = (moveEvent) => {
+      const deltaY = moveEvent.clientY - startY;
+      el.scrollTop = startScrollTop + (deltaY / usableTrack) * maxScroll;
+    };
+
+    const onMouseUp = () => {
+      window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('mouseup', onMouseUp);
+    };
+
+    window.addEventListener('mousemove', onMouseMove);
+    window.addEventListener('mouseup', onMouseUp);
+  };
+
+  return () => {
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [activeSrc, canGoPrev, canGoNext, images, onClose]);
@@ -90,8 +214,53 @@ const ImageModal = ({
     }
   };
 
+  const handleTrackClick = (e) => {
+    e.stopPropagation();
+    const el = scrollWrapperRef.current;
+    const track = trackRef.current;
+    if (!el || !track || e.target !== track) return;
+    const rect = track.getBoundingClientRect();
+    const ratio = (e.clientY - rect.top) / rect.height;
+    el.scrollTo({
+      top: ratio * (el.scrollHeight - el.clientHeight),
+      behavior: 'smooth',
+    });
+  };
+
+  const handleThumbMouseDown = (e) => {
+    e.stopPropagation();
+    e.preventDefault();
+    const el = scrollWrapperRef.current;
+    const track = trackRef.current;
+    if (!el || !track) return;
+
+    const startY = e.clientY;
+    const startScrollTop = el.scrollTop;
+    const maxScroll = el.scrollHeight - el.clientHeight;
+    const trackHeight = track.getBoundingClientRect().height;
+    const thumbHeight = (scrollInfo.heightPercent / 100) * trackHeight;
+    const usableTrack = Math.max(1, trackHeight - thumbHeight);
+
+    const onMouseMove = (moveEvent) => {
+      const deltaY = moveEvent.clientY - startY;
+      el.scrollTop = startScrollTop + (deltaY / usableTrack) * maxScroll;
+    };
+
+    const onMouseUp = () => {
+      window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('mouseup', onMouseUp);
+    };
+
+    window.addEventListener('mousemove', onMouseMove);
+    window.addEventListener('mouseup', onMouseUp);
+  };
+
   return (
-    <div className="modal" style={{ display: 'flex' }} onClick={onClose}>
+    <div
+      className="modal"
+      style={{ display: 'flex', overscrollBehavior: 'contain' }}
+      onClick={onClose}
+    >
       {canGoPrev && (
         <button
           type="button"
@@ -109,17 +278,83 @@ const ImageModal = ({
         </button>
       )}
 
-      <div className="modal-content-wrapper" onClick={(e) => e.stopPropagation()}>
-        <span className="modal-close" onClick={onClose}>&times;</span>
+      <div
+        ref={scrollWrapperRef}
+        className={`modal-content-wrapper${isTallImage ? ' modal-content-wrapper--tall' : ''}`}
+        onClick={(e) => e.stopPropagation()}
+        onScroll={isTallImage ? updateScrollInfo : undefined}
+      >
+        <span
+          className="modal-close"
+          onClick={onClose}
+          style={
+            isTallImage
+              ? { position: 'fixed', top: '16px', right: '24px', zIndex: 2005 }
+              : undefined
+          }
+        >
+          &times;
+        </span>
         <div style={{ position: 'relative', display: 'inline-block' }}>
           <img
             className="modal-content"
             src={activeSrc}
             alt="Full view"
+            onLoad={(e) => {
+              const { naturalWidth, naturalHeight } = e.currentTarget;
+              if (naturalWidth > 0 && naturalHeight / naturalWidth > 2.2) {
+                setIsTallImage(true);
+                requestAnimationFrame(updateScrollInfo);
+              }
+            }}
+            style={
+              isTallImage
+                ? {
+                    maxHeight: 'none',
+                    width: 'min(88vw, 900px)',
+                    maxWidth: '100%',
+                    height: 'auto',
+                  }
+                : undefined
+            }
           />
           <ImageLinkOverlays links={activeLinks} />
         </div>
       </div>
+
+      {isTallImage && scrollInfo.scrollable && (
+        <div
+          ref={trackRef}
+          onClick={handleTrackClick}
+          aria-label="이미지 스크롤 막대"
+          style={{
+            position: 'fixed',
+            top: '68px',
+            right: '18px',
+            width: '10px',
+            height: 'calc(95vh - 88px)',
+            borderRadius: '9999px',
+            backgroundColor: 'rgba(255, 255, 255, 0.16)',
+            zIndex: 2004,
+            cursor: 'pointer',
+          }}
+        >
+          <div
+            onMouseDown={handleThumbMouseDown}
+            style={{
+              position: 'absolute',
+              top: `${scrollInfo.topPercent}%`,
+              left: 0,
+              width: '100%',
+              height: `${scrollInfo.heightPercent}%`,
+              borderRadius: '9999px',
+              backgroundColor: 'rgba(255, 255, 255, 0.78)',
+              boxShadow: '0 0 6px rgba(0, 0, 0, 0.45)',
+              cursor: 'grab',
+            }}
+          />
+        </div>
+      )}
 
       {canGoNext && (
         <button

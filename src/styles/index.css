@@ -2876,6 +2876,20 @@ footer {
   height: auto;
 }
 
+.modal-content-wrapper--tall {
+  max-height: 90vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  align-items: flex-start;
+  padding: 4px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.modal-content-wrapper--tall::-webkit-scrollbar {
+  display: none;
+}
+
 .modal-close {
   position: absolute;
   top: -40px;
