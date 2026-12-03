@@ -34,8 +34,8 @@ const Home = () => {
     }
   };
 
-  const handleImageClick = (src, links = null) => {
-    setSelectedImage({ src, links });
+  const handleImageClick = (src, options = {}) => {
+    setSelectedImage({ src, ...options });
   };
 
   // 홈 화면 팝업 노출 여부 및 오늘 하루 보지 않기 체크
@@ -690,7 +690,13 @@ const Home = () => {
                                     overflow: 'hidden',
                                     boxShadow: '0 4px 20px rgba(0, 0, 0, 0.08)' 
                                   }}
-                                  onClick={() => handleImageClick(imgSrc, imgLinks)}
+                                  onClick={() =>
+                                    handleImageClick(imgSrc, {
+                                      images: notice.images,
+                                      initialIndex: imgIdx,
+                                      imageLinksMap: notice.imageLinks,
+                                    })
+                                  }
                                 >
                                   <img 
                                     src={imgSrc} 
@@ -746,7 +752,9 @@ const Home = () => {
       />
       <ImageModal 
         src={selectedImage?.src} 
-        links={selectedImage?.links}
+        images={selectedImage?.images}
+        initialIndex={selectedImage?.initialIndex}
+        imageLinksMap={selectedImage?.imageLinksMap}
         onClose={() => setSelectedImage(null)} 
       />
 

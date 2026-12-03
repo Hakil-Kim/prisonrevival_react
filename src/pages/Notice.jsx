@@ -65,8 +65,8 @@ const Notice = () => {
     }
   };
 
-  const handleImageClick = (src, links = null) => {
-    setSelectedImage({ src, links });
+  const handleImageClick = (src, options = {}) => {
+    setSelectedImage({ src, ...options });
   };
 
   const renderContentWithLinks = (text) => {
@@ -262,7 +262,13 @@ const Notice = () => {
                                     overflow: 'hidden',
                                     boxShadow: '0 4px 20px rgba(0, 0, 0, 0.08)' 
                                   }}
-                                  onClick={() => handleImageClick(imgSrc, imgLinks)}
+                                  onClick={() =>
+                                    handleImageClick(imgSrc, {
+                                      images: notice.images,
+                                      initialIndex: imgIdx,
+                                      imageLinksMap: notice.imageLinks,
+                                    })
+                                  }
                                 >
                                   <img 
                                     src={imgSrc} 
@@ -308,7 +314,9 @@ const Notice = () => {
       </div>
       <ImageModal
         src={selectedImage?.src}
-        links={selectedImage?.links}
+        images={selectedImage?.images}
+        initialIndex={selectedImage?.initialIndex}
+        imageLinksMap={selectedImage?.imageLinksMap}
         onClose={() => setSelectedImage(null)}
       />
       {toastMessage && (

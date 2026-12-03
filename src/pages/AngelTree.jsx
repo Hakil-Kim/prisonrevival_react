@@ -70,8 +70,8 @@ const AngelTree = () => {
     });
   };
 
-  const handleImageClick = (src) => {
-    setSelectedImage(src);
+  const handleImageClick = (src, options = {}) => {
+    setSelectedImage({ src, ...options });
   };
 
   const handleShare = async (e, news) => {
@@ -354,7 +354,12 @@ const AngelTree = () => {
                               overflow: 'hidden',
                               boxShadow: '0 4px 20px rgba(0, 0, 0, 0.08)'
                             }}
-                            onClick={() => handleImageClick(imgSrc)}
+                            onClick={() =>
+                              handleImageClick(imgSrc, {
+                                images: news.images,
+                                initialIndex: imgIdx,
+                              })
+                            }
                           >
                             <img
                               src={imgSrc}
@@ -376,7 +381,12 @@ const AngelTree = () => {
           <Link to="/" className="secondary-btn">{t('backToHome')}</Link>
         </div>
       </div>
-      <ImageModal src={selectedImage} onClose={() => setSelectedImage(null)} />
+      <ImageModal
+        src={selectedImage?.src}
+        images={selectedImage?.images}
+        initialIndex={selectedImage?.initialIndex}
+        onClose={() => setSelectedImage(null)}
+      />
       {toastMessage && (
         <div
           style={{

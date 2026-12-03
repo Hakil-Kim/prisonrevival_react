@@ -13,6 +13,44 @@
  */
 export const NOTICE_DATA = [
   {
+    id: "m1203stk01",
+    type: "general",
+    title: "프리즌 리바이벌 & 엔젤트리 차량 스티커 안내",
+    date: "2026.12.03",
+    content: `프리즌 리바이벌 & 엔젤트리 차량 스티커 
+
+저희 발렌티어분 중의 
+한분의 아이디어로
+차량용 스티커가 나왔습니다.
+총 4가지 디자인으로 진행됩니다
+
+가능한 개인적으로 
+구매해 주시면 
+감사하겠습니다.
+
+단, 신청하고 싶으신데
+비용이 없으신 분은
+제 개인톡으로 요청해 주시면
+제가 구매비용 
+보내드리도록 하겠습니다.^^
+
+오늘 하루도 주님안에서
+은혜로운 하루 되시길 바라겠습니다.
+
+감사합니다.
+
+* 구매링크 
+https://mkt.shopping.naver.com/link/6b07d93279262a3b6db7e412
+
+* 샘플이미지`,
+    images: [
+      "/images/notice/car_sticker_20261203_1.jpg",
+      "/images/notice/car_sticker_20261203_2.jpg",
+      "/images/notice/car_sticker_20261203_3.jpg",
+      "/images/notice/car_sticker_20261203_4.jpg"
+    ]
+  },
+  {
     id: "m1130pln01",
     type: "general",
     title: "2027 최고의 날 플래너가 나왔습니다.",
