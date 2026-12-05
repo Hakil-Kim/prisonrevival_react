@@ -31,6 +31,28 @@ const Notice = () => {
     };
   }, []);
 
+  const handleNoticeClick = (noticeId) => {
+    const isOpening = activeNoticeId !== noticeId;
+    const el = document.getElementById(`notice-${noticeId}`);
+    const prevTop = isOpening && el ? el.getBoundingClientRect().top : null;
+
+    setActiveNoticeId(isOpening ? noticeId : null);
+
+    if (isOpening && prevTop !== null) {
+      // 위쪽 글이 즉시 닫히며 레이아웃이 변경된 직후, 클릭한 글의 화면상 위치를 그대로 유지
+      requestAnimationFrame(() => {
+        const updatedEl = document.getElementById(`notice-${noticeId}`);
+        if (updatedEl) {
+          const targetScrollY = updatedEl.getBoundingClientRect().top + window.scrollY - prevTop;
+          window.scrollTo({
+            top: Math.max(0, targetScrollY),
+            behavior: 'instant'
+          });
+        }
+      });
+    }
+  };
+
   // URL ?id= 파라미터 감지 시 해당 공지가 포함된 페이지로 이동 및 자동 펼침 & 스크롤
   useEffect(() => {
     const params = new URLSearchParams(location.search);
@@ -185,7 +207,7 @@ const Notice = () => {
                     >
                       <div 
                         className={`notice-item ${isActive ? 'active' : ''}`}
-                        onClick={() => setActiveNoticeId(isActive ? null : notice.id)}
+                        onClick={() => handleNoticeClick(notice.id)}
                         style={{ cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}
                       >
                         <div className="notice-left" style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
@@ -232,7 +254,7 @@ const Notice = () => {
                           maxHeight: isActive ? '20000px' : '0',
                           opacity: isActive ? 1 : 0,
                           overflow: 'hidden',
-                          transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
+                          transition: isActive ? 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)' : 'none',
                           padding: isActive ? '1.5rem 1.5rem 2rem 1.5rem' : '0 1.5rem',
                           backgroundColor: '#f9fafb',
                           borderRadius: '8px',
