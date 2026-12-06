@@ -382,6 +382,14 @@ export const MEDITATION_DATES = {
     "es": "https://file.prisonrevival.org/meditation/261128_SPANISH.pdf",
     "pt": "https://file.prisonrevival.org/meditation/261128_PORTUGUESE.pdf",
     "tl": "https://file.prisonrevival.org/meditation/261128_TAGALOG.pdf"
+  },
+  "2026-12-05": {
+    "ko": "https://file.prisonrevival.org/meditation/261205_PRISON.pdf",
+    "en": "https://file.prisonrevival.org/meditation/261205_ENGLISH.pdf",
+    "zh": "https://file.prisonrevival.org/meditation/261205_CHINESE.pdf",
+    "es": "https://file.prisonrevival.org/meditation/261205_SPANISH.pdf",
+    "pt": "https://file.prisonrevival.org/meditation/261205_PORTUGUESE.pdf",
+    "tl": "https://file.prisonrevival.org/meditation/261205_TAGALOG.pdf"
   }
 };
 
