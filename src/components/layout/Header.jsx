@@ -156,7 +156,10 @@ const Header = () => {
       }}
     >
       <Link onClick={closeMenu} to="/" className="logo">
-        <img src="/images/favicon.png" alt="PR Logo" className="header-logo-icon" />
+        <picture>
+          <source type="image/webp" srcSet="/images/favicon.webp" />
+          <img src="/images/favicon.png" alt="PR Logo" className="header-logo-icon" width="38" height="38" />
+        </picture>
         <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.1, fontSize: '0.95rem', gap: '1px', letterSpacing: '0.5px' }}>
           <span>{t('logoTitleLine1')}</span>
           <span>{t('logoTitleLine2')}</span>

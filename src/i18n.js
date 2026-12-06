@@ -1,22 +1,16 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import ko from './locales/ko.json';
-import en from './locales/en.json';
-import zh from './locales/zh.json';
-import es from './locales/es.json';
-import pt from './locales/pt.json';
-import tl from './locales/tl.json';
-
-const resources = {
-  ko: { translation: ko },
-  en: { translation: en },
-  zh: { translation: zh },
-  es: { translation: es },
-  pt: { translation: pt },
-  tl: { translation: tl }
-};
 
 const supportedLanguages = ['ko', 'en', 'zh', 'es', 'pt', 'tl'];
+
+const localeLoaders = {
+  en: () => import('./locales/en.json'),
+  zh: () => import('./locales/zh.json'),
+  es: () => import('./locales/es.json'),
+  pt: () => import('./locales/pt.json'),
+  tl: () => import('./locales/tl.json'),
+};
 
 // 브라우저 저장소 및 locale 감지를 통한 초기 언어 설정
 const getInitialLanguage = () => {
@@ -37,12 +31,40 @@ const getInitialLanguage = () => {
   return supportedLanguages.includes(primaryLang) ? primaryLang : 'en';
 };
 
+const initialLanguage = getInitialLanguage();
+const initialResources = {
+  ko: { translation: ko },
+};
+
+if (initialLanguage !== 'ko' && localeLoaders[initialLanguage]) {
+  const mod = await localeLoaders[initialLanguage]();
+  initialResources[initialLanguage] = { translation: mod.default || mod };
+}
+
+const dynamicLocaleBackend = {
+  type: 'backend',
+  init() {},
+  read(language, _namespace, callback) {
+    const primary = (language || 'en').split('-')[0].toLowerCase();
+    if (primary === 'ko') {
+      callback(null, ko);
+      return;
+    }
+    const loader = localeLoaders[primary] || localeLoaders.en;
+    loader()
+      .then((mod) => callback(null, mod.default || mod))
+      .catch((err) => callback(err, null));
+  },
+};
+
 i18n
+  .use(dynamicLocaleBackend)
   .use(initReactI18next)
   .init({
-    resources,
-    lng: getInitialLanguage(),
-    fallbackLng: 'en',
+    lng: initialLanguage,
+    fallbackLng: 'ko',
+    partialBundledLanguages: true,
+    resources: initialResources,
     interpolation: {
       escapeValue: false // 리액트는 이미 xss 방지를 하므로 false 설정
     }

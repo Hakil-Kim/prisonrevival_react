@@ -1,22 +1,23 @@
-import React, { useEffect, useRef } from 'react';
+import React, { Suspense, lazy, useEffect, useRef } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import Home from './pages/Home';
-import Meditation from './pages/Meditation';
-import Intro from './pages/Intro';
-import AngelTree from './pages/AngelTree';
-import Programs from './pages/Programs';
-import VolunteerPrograms from './pages/VolunteerPrograms';
-import VolunteerGuide from './pages/VolunteerGuide';
-import YouTube from './pages/YouTube';
-import Notice from './pages/Notice';
-import ContactManagers from './pages/ContactManagers';
-import Admin from './pages/Admin';
-import Sitemap from './pages/Sitemap';
-import FaithMission from './pages/FaithMission';
-import NotFound from './pages/NotFound';
 import './styles/index.css';
+
+const Meditation = lazy(() => import('./pages/Meditation'));
+const Intro = lazy(() => import('./pages/Intro'));
+const AngelTree = lazy(() => import('./pages/AngelTree'));
+const Programs = lazy(() => import('./pages/Programs'));
+const VolunteerPrograms = lazy(() => import('./pages/VolunteerPrograms'));
+const VolunteerGuide = lazy(() => import('./pages/VolunteerGuide'));
+const YouTube = lazy(() => import('./pages/YouTube'));
+const Notice = lazy(() => import('./pages/Notice'));
+const ContactManagers = lazy(() => import('./pages/ContactManagers'));
+const Admin = lazy(() => import('./pages/Admin'));
+const Sitemap = lazy(() => import('./pages/Sitemap'));
+const FaithMission = lazy(() => import('./pages/FaithMission'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 import { useTranslation } from 'react-i18next';
 
@@ -215,22 +216,24 @@ const App = () => {
       <div className="app">
         <ScrollToTop />
         <Header />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/intro" element={<Intro />} />
-          <Route path="/meditation" element={<Meditation />} />
-          <Route path="/angeltree" element={<AngelTree />} />
-          <Route path="/programs" element={<Programs />} />
-          <Route path="/volunteer-programs" element={<VolunteerPrograms />} />
-          <Route path="/volunteer-guide" element={<VolunteerGuide />} />
-          <Route path="/youtube" element={<YouTube />} />
-          <Route path="/notice/:type" element={<Notice />} />
-          <Route path="/contact-managers" element={<ContactManagers />} />
-          <Route path="/admin" element={<Admin />} />
-          <Route path="/sitemap" element={<Sitemap />} />
-          <Route path="/faith-mission" element={<FaithMission />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <Suspense fallback={null}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/intro" element={<Intro />} />
+            <Route path="/meditation" element={<Meditation />} />
+            <Route path="/angeltree" element={<AngelTree />} />
+            <Route path="/programs" element={<Programs />} />
+            <Route path="/volunteer-programs" element={<VolunteerPrograms />} />
+            <Route path="/volunteer-guide" element={<VolunteerGuide />} />
+            <Route path="/youtube" element={<YouTube />} />
+            <Route path="/notice/:type" element={<Notice />} />
+            <Route path="/contact-managers" element={<ContactManagers />} />
+            <Route path="/admin" element={<Admin />} />
+            <Route path="/sitemap" element={<Sitemap />} />
+            <Route path="/faith-mission" element={<FaithMission />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
         <Footer />
       </div>
     </Router>

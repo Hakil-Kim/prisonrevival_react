@@ -9,7 +9,10 @@ const Footer = () => {
     <footer>
       <div className="footer-content container">
         <div className="footer-logo">
-          <img src="/images/favicon.png" alt="PR Logo" className="footer-logo-img" />
+          <picture>
+            <source type="image/webp" srcSet="/images/favicon.webp" />
+            <img src="/images/favicon.png" alt="PR Logo" className="footer-logo-img" width="48" height="48" loading="lazy" decoding="async" />
+          </picture>
           <span className="footer-brand">{t('siteTitle')}</span>
         </div>
         

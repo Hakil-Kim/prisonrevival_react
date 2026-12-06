@@ -9,8 +9,15 @@ import Pagination from '../components/common/Pagination';
 import { CONFIG } from '../constants/config';
 import { MEDITATION_DATES } from '../constants/meditation_data';
 import { getMeditationData } from '../services/meditationService';
-import { NOTICE_DATA } from '../constants/noticeData';
-import { MANNA_BRIDGE_NEWS_DATA } from '../constants/mannaBridgeNewsData';
+
+const toWebpPath = (src) => (src ? src.replace(/\.(png|jpe?g)$/i, '.webp') : '');
+
+const PartnerBannerImg = ({ src, alt }) => (
+  <picture>
+    <source type="image/webp" srcSet={toWebpPath(src)} />
+    <img src={src} alt={alt} width="1024" height="512" loading="lazy" decoding="async" />
+  </picture>
+);
 
 const Home = () => {
   const { t, i18n } = useTranslation();
@@ -23,6 +30,7 @@ const Home = () => {
   const [hoveredIndex, setHoveredIndex] = useState(null);
   const [activeNoticeId, setActiveNoticeId] = useState(null);
   const [noticeCurrentPage, setNoticeCurrentPage] = useState(1);
+  const [allNotices, setAllNotices] = useState([]);
   const [showPopup, setShowPopup] = useState(false);
   const noticeBoardRef = useRef(null);
 
@@ -144,6 +152,8 @@ const Home = () => {
       ? '/images/main_map_en2.jpeg'
       : `/images/main_map_${currentLang}2.png`);
 
+  const mapImageBase = mapImageSrc.replace(/\.(png|jpe?g)$/i, '');
+
   const handleMeditationNav = (lang) => {
     i18n.changeLanguage(lang);
     navigate('/meditation');
@@ -191,6 +201,17 @@ const Home = () => {
       }
     };
     loadData();
+
+    Promise.all([
+      import('../constants/noticeData'),
+      import('../constants/mannaBridgeNewsData'),
+    ])
+      .then(([noticeMod, mannaMod]) => {
+        setAllNotices([...noticeMod.NOTICE_DATA, ...mannaMod.MANNA_BRIDGE_NEWS_DATA]);
+      })
+      .catch((err) => {
+        console.error('Failed to load notice data on Home page:', err);
+      });
 
     // 최근 5주 토요일 계산
     const saturdays = [];
@@ -246,7 +267,6 @@ const Home = () => {
       {/* Hero Section (Sitemap Image Map) */}
       <div 
         id="hero-sitemap"
-        className="fade-in" 
         style={{ 
           textAlign: 'center',
           width: '100%',
@@ -272,24 +292,36 @@ const Home = () => {
               backgroundColor: '#f9f9f9'
             }}
           >
-            <img 
-              src={mapImageSrc} 
-              alt={t('navSitemap')} 
-              style={{ 
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                width: '100%', 
-                height: '100%', 
-                objectFit: 'cover',
-                display: 'block',
-                imageRendering: '-webkit-optimize-contrast'
-              }} 
-              onError={(e) => {
-                e.target.onerror = null;
-                e.target.src = 'https://placehold.co/1200x800?text=Sitemap+Image+Not+Found';
-              }}
-            />
+            <picture>
+              <source
+                type="image/webp"
+                srcSet={`${mapImageBase}-800w.webp 800w, ${mapImageBase}.webp 1920w`}
+                sizes="(max-width: 1600px) 100vw, 1600px"
+              />
+              <img 
+                src={mapImageSrc} 
+                alt={t('navSitemap')} 
+                width="1920"
+                height="1080"
+                fetchPriority="high"
+                loading="eager"
+                decoding="sync"
+                style={{ 
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  width: '100%', 
+                  height: '100%', 
+                  objectFit: 'cover',
+                  display: 'block',
+                  imageRendering: '-webkit-optimize-contrast'
+                }} 
+                onError={(e) => {
+                  e.target.onerror = null;
+                  e.target.src = 'https://placehold.co/1200x800?text=Sitemap+Image+Not+Found';
+                }}
+              />
+            </picture>
 
             {sitemapLinks.map((link, idx) => {
               const isExternal = link.to.startsWith('http');
@@ -394,6 +426,10 @@ const Home = () => {
                 <img 
                   src={`https://img.youtube.com/vi/${CONFIG.mainVideoId}/hqdefault.jpg`} 
                   alt="Prison Revival Video" 
+                  width="480"
+                  height="360"
+                  loading="lazy"
+                  decoding="async"
                   style={{ objectFit: 'cover', width: '100%', height: '100%', transition: 'transform 0.5s' }}
                 />
                 <span className="play-icon" style={{ opacity: 1 }}></span>
@@ -487,7 +523,10 @@ const Home = () => {
 
           <div className="ministry-intro-container">
             <div className="ministry-map-column">
-              <img src="/images/korea_prison_map.png" alt="Korea Prison Map" className="ministry-map-img" />
+              <picture>
+                <source type="image/webp" srcSet="/images/korea_prison_map.webp" />
+                <img src="/images/korea_prison_map.png" alt="Korea Prison Map" className="ministry-map-img" width="370" height="512" loading="lazy" decoding="async" />
+              </picture>
             </div>
             <div className="ministry-content-column">
               <div 
@@ -511,7 +550,7 @@ const Home = () => {
               data-tooltip={t('partnerEunice')}
               className="partner-banner-link"
             >
-              <img src={t('partnerBannerEunice')} alt={t('partnerEunice')} />
+              <PartnerBannerImg src={t('partnerBannerEunice')} alt={t('partnerEunice')} />
             </a>
             <a 
               href={CONFIG.introLinks.partners.samintl} 
@@ -520,7 +559,7 @@ const Home = () => {
               data-tooltip={t('partnerSam')}
               className="partner-banner-link"
             >
-              <img src={t('partnerBannerSam')} alt={t('partnerSam')} />
+              <PartnerBannerImg src={t('partnerBannerSam')} alt={t('partnerSam')} />
             </a>
             <a 
               href={CONFIG.introLinks.partners.iseum} 
@@ -529,7 +568,7 @@ const Home = () => {
               data-tooltip={t('partnerIseum')}
               className="partner-banner-link"
             >
-              <img src={t('partnerBannerIseum')} alt={t('partnerIseum')} />
+              <PartnerBannerImg src={t('partnerBannerIseum')} alt={t('partnerIseum')} />
             </a>
             <a 
               href={CONFIG.introLinks.partners.godpeople} 
@@ -538,7 +577,7 @@ const Home = () => {
               data-tooltip={t('partnerGodpeople')}
               className="partner-banner-link"
             >
-              <img src={t('partnerBannerGodpeople')} alt={t('partnerGodpeople')} />
+              <PartnerBannerImg src={t('partnerBannerGodpeople')} alt={t('partnerGodpeople')} />
             </a>
             <a 
               href={CONFIG.introLinks.partners.kyujang} 
@@ -547,7 +586,7 @@ const Home = () => {
               data-tooltip={t('partnerKyujang')}
               className="partner-banner-link"
             >
-              <img src={t('partnerBannerKyujang')} alt={t('partnerKyujang')} />
+              <PartnerBannerImg src={t('partnerBannerKyujang')} alt={t('partnerKyujang')} />
             </a>
             <a 
               href={CONFIG.introLinks.partners.jusomang} 
@@ -556,7 +595,7 @@ const Home = () => {
               data-tooltip={t('partnerJusomang')}
               className="partner-banner-link"
             >
-              <img src={t('partnerBannerJusomang')} alt={t('partnerJusomang')} />
+              <PartnerBannerImg src={t('partnerBannerJusomang')} alt={t('partnerJusomang')} />
             </a>
             <a 
               href={CONFIG.introLinks.partners.thunder} 
@@ -565,7 +604,7 @@ const Home = () => {
               data-tooltip={t('partnerThunder')}
               className="partner-banner-link"
             >
-              <img src={t('partnerBannerThunder')} alt={t('partnerThunder')} />
+              <PartnerBannerImg src={t('partnerBannerThunder')} alt={t('partnerThunder')} />
             </a>
             <a 
               href={CONFIG.introLinks.partners.alliance} 
@@ -574,7 +613,7 @@ const Home = () => {
               data-tooltip={t('partnerAlliance')}
               className="partner-banner-link"
             >
-              <img src={t('partnerBannerAlliance')} alt={t('partnerAlliance')} />
+              <PartnerBannerImg src={t('partnerBannerAlliance')} alt={t('partnerAlliance')} />
             </a>
             <a 
               href={CONFIG.introLinks.partners.fellowship} 
@@ -583,7 +622,7 @@ const Home = () => {
               data-tooltip={t('partnerFellowship')}
               className="partner-banner-link"
             >
-              <img src={t('partnerBannerFellowship')} alt={t('partnerFellowship')} />
+              <PartnerBannerImg src={t('partnerBannerFellowship')} alt={t('partnerFellowship')} />
             </a>
             <a 
               href={CONFIG.introLinks.partners.omked} 
@@ -592,7 +631,7 @@ const Home = () => {
               data-tooltip={t('partnerOmked')}
               className="partner-banner-link"
             >
-              <img src={t('partnerBannerOmked')} alt={t('partnerOmked')} />
+              <PartnerBannerImg src={t('partnerBannerOmked')} alt={t('partnerOmked')} />
             </a>
           </div>
         </div>
@@ -605,11 +644,8 @@ const Home = () => {
           <div className="notice-board" ref={noticeBoardRef}>
             {(() => {
               const ITEMS_PER_PAGE = 10;
-              const today = new Date();
               const thirtyDaysAgo = new Date();
               thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
-
-              const allNotices = [...NOTICE_DATA, ...MANNA_BRIDGE_NEWS_DATA];
 
               const filtered = allNotices
                 .filter(notice => {
@@ -674,8 +710,8 @@ const Home = () => {
                         }}
                         onClick={(e) => e.stopPropagation()}
                       >
-                        {renderContentWithLinks(notice.content)}
-                        {notice.images && notice.images.length > 0 && (
+                        {isActive && renderContentWithLinks(notice.content)}
+                        {isActive && notice.images && notice.images.length > 0 && (
                           <div style={{ marginTop: '2rem', marginBottom: '1rem', display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'center' }}>
                             {notice.images.map((imgSrc, imgIdx) => {
                               const imgLinks = notice.imageLinks?.[imgSrc];
@@ -701,6 +737,8 @@ const Home = () => {
                                   <img 
                                     src={imgSrc} 
                                     alt="공지 첨부 이미지" 
+                                    loading="lazy"
+                                    decoding="async"
                                     style={{ width: '100%', height: 'auto', display: 'block' }} 
                                   />
                                   <ImageLinkOverlays links={imgLinks} />

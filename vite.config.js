@@ -60,6 +60,22 @@ export default defineConfig({
       }
     }
   ],
+  build: {
+    rolldownOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            if (id.includes('react-router-dom') || id.includes('react-dom') || id.includes('/react/')) {
+              return 'react-vendor';
+            }
+            if (id.includes('i18next')) {
+              return 'i18n-vendor';
+            }
+          }
+        }
+      }
+    }
+  },
   server: {
     watch: {
       usePolling: true // 소스 수정 시 자동 반영(HMR)을 100% 보장하는 폴링 설정
