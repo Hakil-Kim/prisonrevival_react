@@ -1,0 +1,375 @@
+/* SitemapBento: 이미지맵을 대체하는 모던 벤토 그리드 사이트맵 */
+
+.sitemap-bento-section {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 1.5rem clamp(1rem, 3vw, 2.5rem) 2.5rem;
+}
+
+.sitemap-bento-shell {
+  background: #ffffff;
+  border: 1px solid rgba(30, 58, 47, 0.12);
+  border-radius: 20px;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  box-shadow: 0 8px 30px rgba(17, 42, 34, 0.05);
+  display: grid;
+  gap: 1.25rem;
+}
+
+/* 상단 은은한 배경 배너 */
+.sitemap-bento-hero {
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(249, 248, 243, 0.84)),
+    url('/images/hero-bright.png');
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(30, 58, 47, 0.1);
+  border-radius: 16px;
+  padding: 1.35rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sitemap-bento-hero-text {
+  min-inline-size: 0;
+}
+
+.sitemap-bento-title {
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-weight: 700;
+  color: var(--dark-green, #112A22);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.sitemap-bento-subtitle {
+  font-size: 0.92rem;
+  color: #475569;
+  margin-top: 0.35rem;
+}
+
+.sitemap-bento-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.sitemap-legend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(30, 58, 47, 0.12);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.sitemap-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.sitemap-dot--inside {
+  background-color: #0284c7;
+}
+
+.sitemap-dot--outside {
+  background-color: #059669;
+}
+
+.sitemap-dot--support {
+  background-color: #64748b;
+}
+
+/* 상단 2+1 벤토 영역 */
+.sitemap-bento-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.sitemap-bento-featured-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
+  gap: 0.9rem;
+}
+
+/* 우측 성경 배경 핵심 참여 카드 */
+.sitemap-bento-bridge-card {
+  background-image:
+    linear-gradient(160deg, rgba(15, 23, 42, 0.76), rgba(17, 42, 34, 0.9)),
+    url('/images/intro_hero_bg_bible.png');
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sitemap-bridge-badge {
+  display: inline-block;
+  width: fit-content;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #f8fafc;
+}
+
+.sitemap-bridge-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #ffffff;
+  margin: 0.6rem 0 0.45rem;
+}
+
+.sitemap-bridge-desc {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #e2e8f0;
+}
+
+.sitemap-bridge-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.sitemap-bridge-btn-primary,
+.sitemap-bridge-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.sitemap-bridge-btn-primary {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.sitemap-bridge-btn-primary:hover {
+  background: #f1f5f9;
+  transform: translateY(-1px);
+}
+
+.sitemap-bridge-btn-secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.sitemap-bridge-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+/* 중단 4열 사역 그리드 */
+.sitemap-bento-mid-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+/* 하단 6열 참여/후원/다국어 그리드 */
+.sitemap-bento-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.85rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(30, 58, 47, 0.1);
+}
+
+/* 공통 사역 카드 */
+.sitemap-card {
+  min-inline-size: 0;
+  background: #fcfcfa;
+  border: 1px solid rgba(30, 58, 47, 0.12);
+  border-left-width: 4px;
+  border-radius: 14px;
+  padding: 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.sitemap-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(17, 42, 34, 0.08);
+  background: #ffffff;
+}
+
+.sitemap-card--inside {
+  border-left-color: #0284c7;
+}
+
+.sitemap-card--outside {
+  border-left-color: #059669;
+}
+
+.sitemap-card--support {
+  border-left-color: #64748b;
+}
+
+.sitemap-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.sitemap-card-icon {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.sitemap-card--inside .sitemap-card-icon,
+.sitemap-card--inside .sitemap-card-title {
+  color: #0369a1;
+}
+
+.sitemap-card--outside .sitemap-card-icon,
+.sitemap-card--outside .sitemap-card-title {
+  color: #047857;
+}
+
+.sitemap-card--support .sitemap-card-icon,
+.sitemap-card--support .sitemap-card-title {
+  color: #334155;
+}
+
+.sitemap-card-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.sitemap-card-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.sitemap-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: #334155;
+  text-decoration: none;
+  padding: 0.12rem 0;
+  overflow-wrap: break-word;
+  transition: color 0.15s ease;
+}
+
+.sitemap-card-link:hover {
+  color: #0f172a;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sitemap-card-link:focus-visible,
+.sitemap-lang-btn:focus-visible,
+.sitemap-bridge-btn-primary:focus-visible,
+.sitemap-bridge-btn-secondary:focus-visible {
+  outline: 2px solid #0284c7;
+  outline-offset: 2px;
+}
+
+/* 18번 다국어 묵상편지 버튼 그리드 */
+.sitemap-lang-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.15rem;
+}
+
+.sitemap-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 30px;
+  padding: 0.25rem 0.5rem;
+  border-radius: 8px;
+  border: 1px solid rgba(30, 58, 47, 0.16);
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.sitemap-lang-btn:hover {
+  background: var(--dark-green, #112A22);
+  border-color: var(--dark-green, #112A22);
+  color: #ffffff;
+}
+
+/* 태블릿 및 모바일 반응형 fallback */
+@media (max-width: 1120px) {
+  .sitemap-bento-top-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sitemap-bento-mid-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sitemap-bento-bottom-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .sitemap-bento-featured-grid,
+  .sitemap-bento-mid-grid,
+  .sitemap-bento-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sitemap-card,
+  .sitemap-bridge-btn-primary,
+  .sitemap-bridge-btn-secondary {
+    transition: none;
+  }
+  .sitemap-card:hover,
+  .sitemap-bridge-btn-primary:hover,
+  .sitemap-bridge-btn-secondary:hover {
+    transform: none;
+  }
+}

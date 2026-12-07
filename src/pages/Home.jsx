@@ -5,7 +5,13 @@ import VideoModal from '../components/common/VideoModal';
 import AlertModal from '../components/common/AlertModal';
 import ImageModal from '../components/common/ImageModal';
 import ImageLinkOverlays from '../components/common/ImageLinkOverlays';
+import SitemapBento from '../components/home/SitemapBento';
+import SitemapHybrid from '../components/home/SitemapHybrid';
+import SitemapStory from '../components/home/SitemapStory';
 import Pagination from '../components/common/Pagination';
+
+// 'story': 감성 스토리 카드 / 'hybrid': 배경+글래스 3단 브릿지 / 'bento': 벤토 / 'legacy': 기존 이미지맵
+const SITEMAP_MODE = 'story';
 import { CONFIG } from '../constants/config';
 import { MEDITATION_DATES } from '../constants/meditation_data';
 import { getMeditationData } from '../services/meditationService';
@@ -264,149 +270,157 @@ const Home = () => {
 
   return (
     <main>
-      {/* Hero Section (Sitemap Image Map) */}
-      <div 
-        id="hero-sitemap"
-        style={{ 
-          textAlign: 'center',
-          width: '100%',
-          maxWidth: '1600px',
-          margin: '0 auto',
-          padding: '0'
-        }}
-      >
+      {/* Hero Section (Sitemap Story / Hybrid / Bento / Legacy Image Map) */}
+      {SITEMAP_MODE === 'story' ? (
+        <SitemapStory onSelectMeditationLang={handleMeditationNav} />
+      ) : SITEMAP_MODE === 'hybrid' ? (
+        <SitemapHybrid onSelectMeditationLang={handleMeditationNav} />
+      ) : SITEMAP_MODE === 'bento' ? (
+        <SitemapBento onSelectMeditationLang={handleMeditationNav} />
+      ) : (
         <div 
-          className="sitemap-image-container" 
+          id="hero-sitemap"
           style={{ 
-            display: 'block',
+            textAlign: 'center',
             width: '100%',
-            transition: 'transform 0.3s ease'
+            maxWidth: '1600px',
+            margin: '0 auto',
+            padding: '0'
           }}
         >
           <div 
+            className="sitemap-image-container" 
             style={{ 
-              position: 'relative', 
-              width: '100%', 
-              aspectRatio: '16 / 9', 
-              overflow: 'hidden', 
-              backgroundColor: '#f9f9f9'
+              display: 'block',
+              width: '100%',
+              transition: 'transform 0.3s ease'
             }}
           >
-            <picture>
-              <source
-                type="image/webp"
-                srcSet={`${mapImageBase}-800w.webp 800w, ${mapImageBase}.webp 1920w`}
-                sizes="(max-width: 1600px) 100vw, 1600px"
-              />
-              <img 
-                src={mapImageSrc} 
-                alt={t('navSitemap')} 
-                width="1920"
-                height="1080"
-                fetchPriority="high"
-                loading="eager"
-                decoding="sync"
-                style={{ 
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  width: '100%', 
-                  height: '100%', 
-                  objectFit: 'cover',
-                  display: 'block',
-                  imageRendering: '-webkit-optimize-contrast'
-                }} 
-                onError={(e) => {
-                  e.target.onerror = null;
-                  e.target.src = 'https://placehold.co/1200x800?text=Sitemap+Image+Not+Found';
-                }}
-              />
-            </picture>
-
-            {sitemapLinks.map((link, idx) => {
-              const isExternal = link.to.startsWith('http');
-              const isHashOnly = link.to === '#';
-
-              if (typeof link.onClick === 'function') {
-                return (
-                  <div
-                    key={link.id}
-                    onClick={link.onClick}
-                    onMouseEnter={() => setHoveredIndex(idx)}
-                    onMouseLeave={() => setHoveredIndex(null)}
-                    style={{
-                      position: 'absolute',
-                      left: link.coords.left,
-                      top: link.coords.top,
-                      width: link.coords.width,
-                      height: link.coords.height,
-                      cursor: 'pointer',
-                      borderRadius: '12px',
-                      backgroundColor: hoveredIndex === idx ? 'rgba(255, 255, 255, 0.15)' : 'transparent',
-                      transition: 'background-color 0.2s ease',
-                      zIndex: 10
-                    }}
-                    title={link.name}
-                  />
-                );
-              }
-
-              if (isExternal) {
-                return (
-                  <a
-                    key={link.id}
-                    href={link.to}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onMouseEnter={() => setHoveredIndex(idx)}
-                    onMouseLeave={() => setHoveredIndex(null)}
-                    style={{
-                      position: 'absolute',
-                      left: link.coords.left,
-                      top: link.coords.top,
-                      width: link.coords.width,
-                      height: link.coords.height,
-                      cursor: 'pointer',
-                      borderRadius: '12px',
-                      backgroundColor: hoveredIndex === idx ? 'rgba(255, 255, 255, 0.15)' : 'transparent',
-                      transition: 'background-color 0.2s ease',
-                      zIndex: 10
-                    }}
-                    title={link.name}
-                  />
-                );
-              }
-
-              const linkProps = isHashOnly 
-                ? { to: {}, onClick: (e) => e.preventDefault(), style: { cursor: 'default' } }
-                : { to: link.to };
-
-              return (
-                <Link
-                  key={link.id}
-                  {...linkProps}
-                  onMouseEnter={() => setHoveredIndex(idx)}
-                  onMouseLeave={() => setHoveredIndex(null)}
-                  style={{
-                    position: 'absolute',
-                    left: link.coords.left,
-                    top: link.coords.top,
-                    width: link.coords.width,
-                    height: link.coords.height,
-                    cursor: isHashOnly ? 'default' : 'pointer',
-                    borderRadius: '12px',
-                    backgroundColor: hoveredIndex === idx ? 'rgba(255, 255, 255, 0.15)' : 'transparent',
-                    transition: 'background-color 0.2s ease',
-                    zIndex: 10,
-                    ...linkProps.style
-                  }}
-                  title={link.name}
+            <div 
+              style={{ 
+                position: 'relative', 
+                width: '100%', 
+                aspectRatio: '16 / 9', 
+                overflow: 'hidden', 
+                backgroundColor: '#f9f9f9'
+              }}
+            >
+              <picture>
+                <source
+                  type="image/webp"
+                  srcSet={`${mapImageBase}-800w.webp 800w, ${mapImageBase}.webp 1920w`}
+                  sizes="(max-width: 1600px) 100vw, 1600px"
                 />
-              );
-            })}
+                <img 
+                  src={mapImageSrc} 
+                  alt={t('navSitemap')} 
+                  width="1920"
+                  height="1080"
+                  fetchPriority="high"
+                  loading="eager"
+                  decoding="sync"
+                  style={{ 
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    width: '100%', 
+                    height: '100%', 
+                    objectFit: 'cover',
+                    display: 'block',
+                    imageRendering: '-webkit-optimize-contrast'
+                  }} 
+                  onError={(e) => {
+                    e.target.onerror = null;
+                    e.target.src = 'https://placehold.co/1200x800?text=Sitemap+Image+Not+Found';
+                  }}
+                />
+              </picture>
+
+              {sitemapLinks.map((link, idx) => {
+                const isExternal = link.to.startsWith('http');
+                const isHashOnly = link.to === '#';
+
+                if (typeof link.onClick === 'function') {
+                  return (
+                    <div
+                      key={link.id}
+                      onClick={link.onClick}
+                      onMouseEnter={() => setHoveredIndex(idx)}
+                      onMouseLeave={() => setHoveredIndex(null)}
+                      style={{
+                        position: 'absolute',
+                        left: link.coords.left,
+                        top: link.coords.top,
+                        width: link.coords.width,
+                        height: link.coords.height,
+                        cursor: 'pointer',
+                        borderRadius: '12px',
+                        backgroundColor: hoveredIndex === idx ? 'rgba(255, 255, 255, 0.15)' : 'transparent',
+                        transition: 'background-color 0.2s ease',
+                        zIndex: 10
+                      }}
+                      title={link.name}
+                    />
+                  );
+                }
+
+                if (isExternal) {
+                  return (
+                    <a
+                      key={link.id}
+                      href={link.to}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onMouseEnter={() => setHoveredIndex(idx)}
+                      onMouseLeave={() => setHoveredIndex(null)}
+                      style={{
+                        position: 'absolute',
+                        left: link.coords.left,
+                        top: link.coords.top,
+                        width: link.coords.width,
+                        height: link.coords.height,
+                        cursor: 'pointer',
+                        borderRadius: '12px',
+                        backgroundColor: hoveredIndex === idx ? 'rgba(255, 255, 255, 0.15)' : 'transparent',
+                        transition: 'background-color 0.2s ease',
+                        zIndex: 10
+                      }}
+                      title={link.name}
+                    />
+                  );
+                }
+
+                const linkProps = isHashOnly 
+                  ? { to: {}, onClick: (e) => e.preventDefault(), style: { cursor: 'default' } }
+                  : { to: link.to };
+
+                return (
+                  <Link
+                    key={link.id}
+                    {...linkProps}
+                    onMouseEnter={() => setHoveredIndex(idx)}
+                    onMouseLeave={() => setHoveredIndex(null)}
+                    style={{
+                      position: 'absolute',
+                      left: link.coords.left,
+                      top: link.coords.top,
+                      width: link.coords.width,
+                      height: link.coords.height,
+                      cursor: isHashOnly ? 'default' : 'pointer',
+                      borderRadius: '12px',
+                      backgroundColor: hoveredIndex === idx ? 'rgba(255, 255, 255, 0.15)' : 'transparent',
+                      transition: 'background-color 0.2s ease',
+                      zIndex: 10,
+                      ...linkProps.style
+                    }}
+                    title={link.name}
+                  />
+                );
+              })}
+            </div>
           </div>
         </div>
-      </div>
+      )}
       
       {/* Video Introduction Section */}
       <section id="intro-video" className="section scroll-reveal" style={{ padding: '6rem 2rem' }}>
