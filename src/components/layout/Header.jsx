@@ -8,6 +8,7 @@ const Header = () => {
   const { t, i18n } = useTranslation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
+  const [isDropdownForceHidden, setIsDropdownForceHidden] = useState(false);
 
   const hasRecentNotice = (type = null) => {
     const oneWeekAgo = new Date();
@@ -97,6 +98,13 @@ const Header = () => {
   const closeMenu = () => {
     setIsMenuOpen(false);
     setActiveDropdown(null);
+    setIsDropdownForceHidden(true);
+  };
+
+  const handleDropdownMouseLeave = () => {
+    if (isDropdownForceHidden) {
+      setIsDropdownForceHidden(false);
+    }
   };
 
   const toggleDropdown = (name, e) => {
@@ -179,7 +187,10 @@ const Header = () => {
         transition: 'opacity 0.35s ease, max-height 0.4s ease, pointer-events 0s'
       }}>
         <ul className={`nav-menu ${isMenuOpen ? 'active' : ''}`}>
-          <li className={`dropdown ${activeDropdown === 'intro' ? 'mobile-active' : ''}`}>
+          <li
+            className={`dropdown ${activeDropdown === 'intro' ? 'mobile-active' : ''} ${isDropdownForceHidden ? 'force-hide' : ''}`}
+            onMouseLeave={handleDropdownMouseLeave}
+          >
             <Link onClick={(e) => toggleDropdown('intro', e)} to="/intro" className="dropdown-toggle">
               <span>{t('navIntro')}</span>
               <i className="dropdown-icon"></i>
@@ -197,7 +208,10 @@ const Header = () => {
               <li><Link onClick={closeMenu} to="/faith-mission#mission">{t('navSubMission')}</Link></li>
             </ul>
           </li>
-          <li className={`dropdown ${activeDropdown === 'meditation' ? 'mobile-active' : ''}`}>
+          <li
+            className={`dropdown ${activeDropdown === 'meditation' ? 'mobile-active' : ''} ${isDropdownForceHidden ? 'force-hide' : ''}`}
+            onMouseLeave={handleDropdownMouseLeave}
+          >
             <Link onClick={(e) => toggleDropdown('meditation', e)} to="/meditation" className="dropdown-toggle">
               <span>{t('navDownload')}</span>
               <i className="dropdown-icon"></i>
@@ -210,7 +224,10 @@ const Header = () => {
               <li><Link onClick={closeMenu} to="/meditation#creeds">{t('navSubCreeds')}</Link></li>
             </ul>
           </li>
-          <li className={`dropdown ${activeDropdown === 'angeltree' ? 'mobile-active' : ''}`}>
+          <li
+            className={`dropdown ${activeDropdown === 'angeltree' ? 'mobile-active' : ''} ${isDropdownForceHidden ? 'force-hide' : ''}`}
+            onMouseLeave={handleDropdownMouseLeave}
+          >
             <Link onClick={(e) => toggleDropdown('angeltree', e)} to="/angeltree" className="dropdown-toggle">
               <span style={{ display: 'inline-flex', alignItems: 'center' }}>
                 {hasRecentMannaBridgeNews() && (
@@ -252,7 +269,10 @@ const Header = () => {
               </li>
             </ul>
           </li>
-          <li className={`dropdown ${activeDropdown === 'programs' ? 'mobile-active' : ''}`}>
+          <li
+            className={`dropdown ${activeDropdown === 'programs' ? 'mobile-active' : ''} ${isDropdownForceHidden ? 'force-hide' : ''}`}
+            onMouseLeave={handleDropdownMouseLeave}
+          >
             <Link onClick={(e) => toggleDropdown('programs', e)} to="/programs" className="dropdown-toggle">
               <span>{t('navPrograms')}</span>
               <i className="dropdown-icon"></i>
@@ -266,7 +286,10 @@ const Header = () => {
               <li><Link onClick={closeMenu} to="/programs#jesus-again">{t('navSubJesusAgain')}</Link></li>
             </ul>
           </li>
-          <li className={`dropdown ${activeDropdown === 'volunteer-programs' ? 'mobile-active' : ''}`}>
+          <li
+            className={`dropdown ${activeDropdown === 'volunteer-programs' ? 'mobile-active' : ''} ${isDropdownForceHidden ? 'force-hide' : ''}`}
+            onMouseLeave={handleDropdownMouseLeave}
+          >
             <Link onClick={(e) => toggleDropdown('volunteer-programs', e)} to="/volunteer-programs" className="dropdown-toggle">
               <span>{t('navVolunteerProg')}</span>
               <i className="dropdown-icon"></i>
@@ -278,7 +301,10 @@ const Header = () => {
               <li><Link onClick={closeMenu} to="/volunteer-programs#alliance">{t('navSubAllianceBible')}</Link></li>
             </ul>
           </li>
-          <li className={`dropdown ${activeDropdown === 'volunteer-guide' ? 'mobile-active' : ''}`}>
+          <li
+            className={`dropdown ${activeDropdown === 'volunteer-guide' ? 'mobile-active' : ''} ${isDropdownForceHidden ? 'force-hide' : ''}`}
+            onMouseLeave={handleDropdownMouseLeave}
+          >
             <Link onClick={(e) => toggleDropdown('volunteer-guide', e)} to="/volunteer-guide" className="dropdown-toggle">
               <span>{t('navVolunteerGuide')}</span>
               <i className="dropdown-icon"></i>
@@ -291,7 +317,10 @@ const Header = () => {
               <li><Link onClick={closeMenu} to="/volunteer-guide#contributors">{t('navSubContributors')}</Link></li>
             </ul>
           </li>
-          <li className={`dropdown ${activeDropdown === 'youtube' ? 'mobile-active' : ''}`}>
+          <li
+            className={`dropdown ${activeDropdown === 'youtube' ? 'mobile-active' : ''} ${isDropdownForceHidden ? 'force-hide' : ''}`}
+            onMouseLeave={handleDropdownMouseLeave}
+          >
             <Link onClick={(e) => toggleDropdown('youtube', e)} to="/youtube" className="dropdown-toggle">
               <span>{t('navYoutube')}</span>
               <i className="dropdown-icon"></i>
@@ -308,7 +337,10 @@ const Header = () => {
               <li><Link onClick={closeMenu} to="/youtube#letters-angeltree">{t('navSubYtLettersAngelTree')}</Link></li>
             </ul>
           </li>
-          <li className={`dropdown ${activeDropdown === 'notice' ? 'mobile-active' : ''}`}>
+          <li
+            className={`dropdown ${activeDropdown === 'notice' ? 'mobile-active' : ''} ${isDropdownForceHidden ? 'force-hide' : ''}`}
+            onMouseLeave={handleDropdownMouseLeave}
+          >
             <Link onClick={(e) => toggleDropdown('notice', e)} to="/notice/general" className="dropdown-toggle">
               <span style={{ display: 'inline-flex', alignItems: 'center' }}>
                 {hasRecentNotice() && (
