@@ -358,6 +358,7 @@ const AngelTree = () => {
                               handleImageClick(imgSrc, {
                                 images: news.images,
                                 initialIndex: imgIdx,
+                                originalSize: Boolean(news.originalSizeModal),
                               })
                             }
                           >
@@ -385,6 +386,7 @@ const AngelTree = () => {
         src={selectedImage?.src}
         images={selectedImage?.images}
         initialIndex={selectedImage?.initialIndex}
+        originalSize={selectedImage?.originalSize}
         onClose={() => setSelectedImage(null)}
       />
       {toastMessage && (

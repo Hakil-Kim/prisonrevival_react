@@ -27,6 +27,7 @@ const ImageModal = ({
   images,
   initialIndex = 0,
   imageLinksMap,
+  originalSize = false,
   onClose,
 }) => {
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
@@ -283,12 +284,25 @@ const ImageModal = ({
         className={`modal-content-wrapper${isTallImage ? ' modal-content-wrapper--tall' : ''}`}
         onClick={(e) => e.stopPropagation()}
         onScroll={isTallImage ? updateScrollInfo : undefined}
+        style={
+          originalSize
+            ? {
+                maxWidth: '96vw',
+                maxHeight: '90vh',
+                overflow: 'auto',
+                overscrollBehavior: 'contain',
+                justifyContent: 'flex-start',
+                alignItems: 'flex-start',
+                padding: '4px',
+              }
+            : undefined
+        }
       >
         <span
           className="modal-close"
           onClick={onClose}
           style={
-            isTallImage
+            isTallImage || originalSize
               ? { position: 'fixed', top: '16px', right: '24px', zIndex: 2005 }
               : undefined
           }
@@ -301,6 +315,7 @@ const ImageModal = ({
             src={activeSrc}
             alt="Full view"
             onLoad={(e) => {
+              if (originalSize) return;
               const { naturalWidth, naturalHeight } = e.currentTarget;
               if (naturalWidth > 0 && naturalHeight / naturalWidth > 2.2) {
                 setIsTallImage(true);
@@ -308,7 +323,15 @@ const ImageModal = ({
               }
             }}
             style={
-              isTallImage
+              originalSize
+                ? {
+                    maxWidth: 'none',
+                    maxHeight: 'none',
+                    width: 'auto',
+                    height: 'auto',
+                    margin: 0,
+                  }
+                : isTallImage
                 ? {
                     maxHeight: 'none',
                     width: 'min(88vw, 900px)',
