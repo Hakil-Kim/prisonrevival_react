@@ -167,7 +167,7 @@ const Notice = () => {
   };
 
   return (
-    <main id="notice-page">
+    <main id="notice-page" data-page="notice">
       <section className="page-hero">
         <div className="page-hero-bg"></div>
         <div className="container">
